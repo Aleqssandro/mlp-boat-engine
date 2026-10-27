@@ -15,7 +15,7 @@ e a velocidade de rotação do motor \(n\), estimando a eficiência global do co
 ## Estrutura do repositório
 
 ```text
-nesa-voadeiras/
+mlp-boat-engine/
 │
 ├── 0-Dados/
 │   ├── DadosEZboalt.xls
@@ -140,3 +140,27 @@ Os arquivos necessários para utilização do modelo treinado estão disponívei
 ## Observação
 
 Este repositório faz parte de um estudo de avaliação experimental e modelagem do sistema propulsivo de uma embarcação elétrica fluvial.
+
+## Citation
+
+If you use the software, methodology, or results derived from this repository in academic work, please cite this repository and the associated scientific publication.
+
+Citation metadata are available in:
+
+- [`CITATION.cff`](CITATION.cff)
+
+The preferred scientific citation will be updated when the associated article is published.
+
+## License and Data Usage
+
+The original source code, algorithms, and software implementation developed in this repository are licensed under the **MIT License**.
+
+Experimental datasets and third-party materials are **not covered by the MIT License** and remain subject to the rights of their respective owners.
+
+Trained model weights and serialized preprocessing artifacts are subject to the conditions described in `DATA_NOTICE.md`.
+
+For details, see:
+
+- [`LICENSE`](LICENSE) — software license.
+- [`DATA_NOTICE.md`](DATA_NOTICE.md) — experimental data, trained artifacts, and third-party materials.
+- [`CITATION.cff`](CITATION.cff) — recommended academic citation.

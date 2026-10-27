@@ -1,4 +1,4 @@
-# NESA Voadeiras — Estimação de Desempenho de Embarcação Elétrica
+# MLP Boat Engine — Estimação de Desempenho de Embarcação Elétrica
 
 Este repositório reúne os dados, scripts e resultados utilizados no desenvolvimento de uma metodologia baseada em **Multilayer Perceptron (MLP)** para análise do desempenho de uma embarcação elétrica fluvial.
 
@@ -10,7 +10,7 @@ A MLP utiliza como entradas:
 P_{dc}=V_{dc}I_{dc}
 \]
 
-e a velocidade de rotação do motor \(n\), estimando a eficiência global do conjunto controlador--motor. A partir dessa estimativa são calculadas a potência mecânica e o torque.
+e a velocidade de rotação do motor \(n\), estimando a eficiência global do conjunto controlador–motor. A partir dessa estimativa são calculadas a potência mecânica e o torque.
 
 ## Estrutura do repositório
 
@@ -18,9 +18,6 @@ e a velocidade de rotação do motor \(n\), estimando a eficiência global do co
 mlp-boat-engine/
 │
 ├── 0-Dados/
-│   ├── DadosEZboalt.xls
-│   ├── DadosHioki.xlsx
-│   ├── full_complete_dataset_51pts.csv
 │   ├── modelo_final_cv.keras
 │   └── scaler_X_final.pkl
 │

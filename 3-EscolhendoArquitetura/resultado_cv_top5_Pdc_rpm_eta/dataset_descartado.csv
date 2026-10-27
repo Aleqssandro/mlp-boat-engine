@@ -1,0 +1,2 @@
+Number,Voltage_V,Current_A,Power_W,Motor_Voltage_V,Motor_Current_A,Motor_Power_W,PF,Frequency_Hz,Torque_Nm,Speed_rpm,Pout_W,Control_Eff_percent,Motor_Eff_percent,Eff_percent,Time_s,Linha_original,Amostra_ID,Pdc_W,eta,eta_percent,Erro_Pdc_VI_vs_Power_percent,Motivo_exclusao
+51,48.5,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.81,43.8,8.3,0.0,0.0,0.0,101.6,51,51,0.0,,,,eta invalido; Idc <= 0 / fora do modo motor; Pdc <= 0

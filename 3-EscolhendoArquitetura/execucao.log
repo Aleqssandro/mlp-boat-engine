@@ -1,0 +1,342 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1792495083.605356   18854 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1792495086.328188   18854 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+
+==============================================================================
+HARDWARE TENSORFLOW
+==============================================================================
+TensorFlow: 2.21.0
+GPUs detectadas: 1
+  GPU 0: PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')
+>>> GPU disponivel para TensorFlow.
+
+==============================================================================
+DATASET
+==============================================================================
+Amostras originais   : 51
+Amostras validas     : 50
+Amostras descartadas : 1
+
+==============================================================================
+REPETICAO 1/10 | seed=15
+==============================================================================
+[001/250] rep=01 fold=1 2-6-6-2-1 | epoch=   4 | eta RMSE=4.2673 p.p. | Pout RMSE=438.94 W
+[002/250] rep=01 fold=1 2-6-4-2-1 | epoch=   8 | eta RMSE=4.7900 p.p. | Pout RMSE=491.49 W
+[003/250] rep=01 fold=1 2-4-2-3-1 | epoch=   7 | eta RMSE=2.2118 p.p. | Pout RMSE=179.10 W
+[004/250] rep=01 fold=1 2-5-4-2-1 | epoch=  12 | eta RMSE=4.1453 p.p. | Pout RMSE=434.05 W
+[005/250] rep=01 fold=1 2-5-6-2-1 | epoch= 185 | eta RMSE=0.8729 p.p. | Pout RMSE=56.38 W
+[006/250] rep=01 fold=2 2-6-6-2-1 | epoch= 211 | eta RMSE=7.4918 p.p. | Pout RMSE=119.59 W
+[007/250] rep=01 fold=2 2-6-4-2-1 | epoch= 267 | eta RMSE=7.4778 p.p. | Pout RMSE=119.43 W
+[008/250] rep=01 fold=2 2-4-2-3-1 | epoch= 460 | eta RMSE=7.2062 p.p. | Pout RMSE=141.19 W
+[009/250] rep=01 fold=2 2-5-4-2-1 | epoch= 299 | eta RMSE=7.9402 p.p. | Pout RMSE=216.72 W
+[010/250] rep=01 fold=2 2-5-6-2-1 | epoch= 209 | eta RMSE=7.6639 p.p. | Pout RMSE=118.20 W
+[011/250] rep=01 fold=3 2-6-6-2-1 | epoch= 741 | eta RMSE=3.4504 p.p. | Pout RMSE=241.95 W
+[012/250] rep=01 fold=3 2-6-4-2-1 | epoch=   8 | eta RMSE=5.1625 p.p. | Pout RMSE=197.01 W
+[013/250] rep=01 fold=3 2-4-2-3-1 | epoch=1000 | eta RMSE=1.6677 p.p. | Pout RMSE=43.48 W
+[014/250] rep=01 fold=3 2-5-4-2-1 | epoch=1000 | eta RMSE=3.9252 p.p. | Pout RMSE=272.61 W
+[015/250] rep=01 fold=3 2-5-6-2-1 | epoch=1000 | eta RMSE=1.6254 p.p. | Pout RMSE=38.25 W
+[016/250] rep=01 fold=4 2-6-6-2-1 | epoch= 446 | eta RMSE=6.1200 p.p. | Pout RMSE=98.64 W
+[017/250] rep=01 fold=4 2-6-4-2-1 | epoch= 509 | eta RMSE=5.9045 p.p. | Pout RMSE=94.86 W
+[018/250] rep=01 fold=4 2-4-2-3-1 | epoch= 575 | eta RMSE=5.8221 p.p. | Pout RMSE=93.66 W
+[019/250] rep=01 fold=4 2-5-4-2-1 | epoch= 518 | eta RMSE=5.9336 p.p. | Pout RMSE=94.17 W
+[020/250] rep=01 fold=4 2-5-6-2-1 | epoch= 358 | eta RMSE=5.9964 p.p. | Pout RMSE=94.73 W
+[021/250] rep=01 fold=5 2-6-6-2-1 | epoch=  13 | eta RMSE=7.7797 p.p. | Pout RMSE=225.82 W
+[022/250] rep=01 fold=5 2-6-4-2-1 | epoch=  10 | eta RMSE=7.2636 p.p. | Pout RMSE=316.47 W
+[023/250] rep=01 fold=5 2-4-2-3-1 | epoch=   9 | eta RMSE=7.8423 p.p. | Pout RMSE=173.25 W
+[024/250] rep=01 fold=5 2-5-4-2-1 | epoch=  13 | eta RMSE=5.7901 p.p. | Pout RMSE=192.80 W
+[025/250] rep=01 fold=5 2-5-6-2-1 | epoch=  13 | eta RMSE=6.6328 p.p. | Pout RMSE=211.88 W
+
+==============================================================================
+REPETICAO 2/10 | seed=42
+==============================================================================
+[026/250] rep=02 fold=1 2-6-6-2-1 | epoch=   9 | eta RMSE=3.9571 p.p. | Pout RMSE=187.21 W
+[027/250] rep=02 fold=1 2-6-4-2-1 | epoch=  14 | eta RMSE=3.3631 p.p. | Pout RMSE=256.97 W
+[028/250] rep=02 fold=1 2-4-2-3-1 | epoch=  11 | eta RMSE=5.1951 p.p. | Pout RMSE=438.57 W
+[029/250] rep=02 fold=1 2-5-4-2-1 | epoch=  14 | eta RMSE=4.2731 p.p. | Pout RMSE=356.06 W
+[030/250] rep=02 fold=1 2-5-6-2-1 | epoch=   9 | eta RMSE=4.1155 p.p. | Pout RMSE=327.45 W
+[031/250] rep=02 fold=2 2-6-6-2-1 | epoch=1000 | eta RMSE=2.6659 p.p. | Pout RMSE=118.64 W
+[032/250] rep=02 fold=2 2-6-4-2-1 | epoch=1000 | eta RMSE=3.0130 p.p. | Pout RMSE=129.65 W
+[033/250] rep=02 fold=2 2-4-2-3-1 | epoch=1000 | eta RMSE=3.1559 p.p. | Pout RMSE=136.62 W
+[034/250] rep=02 fold=2 2-5-4-2-1 | epoch=1000 | eta RMSE=3.1569 p.p. | Pout RMSE=136.04 W
+[035/250] rep=02 fold=2 2-5-6-2-1 | epoch=   3 | eta RMSE=16.7648 p.p. | Pout RMSE=758.73 W
+[036/250] rep=02 fold=3 2-6-6-2-1 | epoch=  16 | eta RMSE=5.5785 p.p. | Pout RMSE=197.42 W
+[037/250] rep=02 fold=3 2-6-4-2-1 | epoch=  14 | eta RMSE=5.1592 p.p. | Pout RMSE=180.59 W
+[038/250] rep=02 fold=3 2-4-2-3-1 | epoch=  19 | eta RMSE=6.4838 p.p. | Pout RMSE=175.44 W
+[039/250] rep=02 fold=3 2-5-4-2-1 | epoch=  22 | eta RMSE=6.0092 p.p. | Pout RMSE=200.13 W
+[040/250] rep=02 fold=3 2-5-6-2-1 | epoch= 225 | eta RMSE=3.7043 p.p. | Pout RMSE=67.07 W
+[041/250] rep=02 fold=4 2-6-6-2-1 | epoch=   7 | eta RMSE=5.2102 p.p. | Pout RMSE=278.85 W
+[042/250] rep=02 fold=4 2-6-4-2-1 | epoch=1000 | eta RMSE=1.3941 p.p. | Pout RMSE=51.57 W
+[043/250] rep=02 fold=4 2-4-2-3-1 | epoch=   9 | eta RMSE=7.4707 p.p. | Pout RMSE=317.58 W
+[044/250] rep=02 fold=4 2-5-4-2-1 | epoch=   6 | eta RMSE=7.7999 p.p. | Pout RMSE=288.40 W
+[045/250] rep=02 fold=4 2-5-6-2-1 | epoch=   6 | eta RMSE=8.0957 p.p. | Pout RMSE=248.94 W
+[046/250] rep=02 fold=5 2-6-6-2-1 | epoch= 903 | eta RMSE=6.8212 p.p. | Pout RMSE=83.33 W
+[047/250] rep=02 fold=5 2-6-4-2-1 | epoch= 881 | eta RMSE=6.9253 p.p. | Pout RMSE=83.86 W
+[048/250] rep=02 fold=5 2-4-2-3-1 | epoch= 641 | eta RMSE=6.7671 p.p. | Pout RMSE=83.24 W
+[049/250] rep=02 fold=5 2-5-4-2-1 | epoch= 760 | eta RMSE=6.9314 p.p. | Pout RMSE=83.84 W
+[050/250] rep=02 fold=5 2-5-6-2-1 | epoch=1000 | eta RMSE=6.8874 p.p. | Pout RMSE=83.86 W
+
+==============================================================================
+REPETICAO 3/10 | seed=73
+==============================================================================
+[051/250] rep=03 fold=1 2-6-6-2-1 | epoch=1000 | eta RMSE=5.1837 p.p. | Pout RMSE=69.13 W
+[052/250] rep=03 fold=1 2-6-4-2-1 | epoch=   8 | eta RMSE=16.2066 p.p. | Pout RMSE=247.20 W
+[053/250] rep=03 fold=1 2-4-2-3-1 | epoch=   9 | eta RMSE=15.6036 p.p. | Pout RMSE=229.34 W
+[054/250] rep=03 fold=1 2-5-4-2-1 | epoch=   9 | eta RMSE=15.9657 p.p. | Pout RMSE=224.12 W
+[055/250] rep=03 fold=1 2-5-6-2-1 | epoch=   9 | eta RMSE=13.0962 p.p. | Pout RMSE=185.50 W
+[056/250] rep=03 fold=2 2-6-6-2-1 | epoch= 168 | eta RMSE=1.0083 p.p. | Pout RMSE=50.62 W
+[057/250] rep=03 fold=2 2-6-4-2-1 | epoch= 292 | eta RMSE=0.7490 p.p. | Pout RMSE=42.59 W
+[058/250] rep=03 fold=2 2-4-2-3-1 | epoch=  11 | eta RMSE=4.6127 p.p. | Pout RMSE=211.10 W
+[059/250] rep=03 fold=2 2-5-4-2-1 | epoch= 278 | eta RMSE=0.9538 p.p. | Pout RMSE=56.32 W
+[060/250] rep=03 fold=2 2-5-6-2-1 | epoch= 201 | eta RMSE=0.9069 p.p. | Pout RMSE=47.48 W
+[061/250] rep=03 fold=3 2-6-6-2-1 | epoch=   8 | eta RMSE=3.5644 p.p. | Pout RMSE=184.24 W
+[062/250] rep=03 fold=3 2-6-4-2-1 | epoch=  12 | eta RMSE=3.9410 p.p. | Pout RMSE=194.37 W
+[063/250] rep=03 fold=3 2-4-2-3-1 | epoch=  24 | eta RMSE=6.8762 p.p. | Pout RMSE=278.17 W
+[064/250] rep=03 fold=3 2-5-4-2-1 | epoch=  15 | eta RMSE=3.6621 p.p. | Pout RMSE=186.83 W
+[065/250] rep=03 fold=3 2-5-6-2-1 | epoch=  13 | eta RMSE=4.4934 p.p. | Pout RMSE=216.05 W
+[066/250] rep=03 fold=4 2-6-6-2-1 | epoch= 640 | eta RMSE=0.4567 p.p. | Pout RMSE=39.04 W
+[067/250] rep=03 fold=4 2-6-4-2-1 | epoch= 636 | eta RMSE=0.7098 p.p. | Pout RMSE=69.54 W
+[068/250] rep=03 fold=4 2-4-2-3-1 | epoch=1000 | eta RMSE=0.4890 p.p. | Pout RMSE=41.54 W
+[069/250] rep=03 fold=4 2-5-4-2-1 | epoch= 570 | eta RMSE=0.4319 p.p. | Pout RMSE=34.98 W
+[070/250] rep=03 fold=4 2-5-6-2-1 | epoch= 726 | eta RMSE=0.4245 p.p. | Pout RMSE=34.44 W
+[071/250] rep=03 fold=5 2-6-6-2-1 | epoch=  11 | eta RMSE=2.9987 p.p. | Pout RMSE=119.95 W
+[072/250] rep=03 fold=5 2-6-4-2-1 | epoch=1000 | eta RMSE=1.0696 p.p. | Pout RMSE=44.96 W
+[073/250] rep=03 fold=5 2-4-2-3-1 | epoch=  39 | eta RMSE=4.6379 p.p. | Pout RMSE=271.57 W
+[074/250] rep=03 fold=5 2-5-4-2-1 | epoch=  35 | eta RMSE=3.0722 p.p. | Pout RMSE=161.40 W
+[075/250] rep=03 fold=5 2-5-6-2-1 | epoch=  14 | eta RMSE=2.9325 p.p. | Pout RMSE=130.68 W
+
+==============================================================================
+REPETICAO 4/10 | seed=101
+==============================================================================
+[076/250] rep=04 fold=1 2-6-6-2-1 | epoch=  24 | eta RMSE=3.8197 p.p. | Pout RMSE=221.72 W
+[077/250] rep=04 fold=1 2-6-4-2-1 | epoch=  22 | eta RMSE=3.4534 p.p. | Pout RMSE=227.02 W
+[078/250] rep=04 fold=1 2-4-2-3-1 | epoch=  28 | eta RMSE=9.4335 p.p. | Pout RMSE=443.59 W
+[079/250] rep=04 fold=1 2-5-4-2-1 | epoch=  15 | eta RMSE=4.5851 p.p. | Pout RMSE=218.91 W
+[080/250] rep=04 fold=1 2-5-6-2-1 | epoch=  24 | eta RMSE=3.7441 p.p. | Pout RMSE=215.30 W
+[081/250] rep=04 fold=2 2-6-6-2-1 | epoch=  23 | eta RMSE=3.3034 p.p. | Pout RMSE=241.61 W
+[082/250] rep=04 fold=2 2-6-4-2-1 | epoch= 260 | eta RMSE=0.8507 p.p. | Pout RMSE=50.20 W
+[083/250] rep=04 fold=2 2-4-2-3-1 | epoch= 489 | eta RMSE=0.5626 p.p. | Pout RMSE=52.13 W
+[084/250] rep=04 fold=2 2-5-4-2-1 | epoch= 391 | eta RMSE=0.5540 p.p. | Pout RMSE=52.15 W
+[085/250] rep=04 fold=2 2-5-6-2-1 | epoch=  22 | eta RMSE=3.3766 p.p. | Pout RMSE=239.57 W
+[086/250] rep=04 fold=3 2-6-6-2-1 | epoch= 321 | eta RMSE=7.5989 p.p. | Pout RMSE=231.46 W
+[087/250] rep=04 fold=3 2-6-4-2-1 | epoch= 475 | eta RMSE=7.0505 p.p. | Pout RMSE=107.09 W
+[088/250] rep=04 fold=3 2-4-2-3-1 | epoch=  18 | eta RMSE=11.2690 p.p. | Pout RMSE=356.36 W
+[089/250] rep=04 fold=3 2-5-4-2-1 | epoch= 879 | eta RMSE=6.9408 p.p. | Pout RMSE=87.06 W
+[090/250] rep=04 fold=3 2-5-6-2-1 | epoch= 322 | eta RMSE=7.2438 p.p. | Pout RMSE=138.68 W
+[091/250] rep=04 fold=4 2-6-6-2-1 | epoch=1000 | eta RMSE=2.8747 p.p. | Pout RMSE=72.00 W
+[092/250] rep=04 fold=4 2-6-4-2-1 | epoch=   7 | eta RMSE=9.7885 p.p. | Pout RMSE=262.13 W
+[093/250] rep=04 fold=4 2-4-2-3-1 | epoch=   6 | eta RMSE=10.7505 p.p. | Pout RMSE=266.99 W
+[094/250] rep=04 fold=4 2-5-4-2-1 | epoch=   7 | eta RMSE=11.1783 p.p. | Pout RMSE=288.92 W
+[095/250] rep=04 fold=4 2-5-6-2-1 | epoch=1000 | eta RMSE=2.9250 p.p. | Pout RMSE=72.35 W
+[096/250] rep=04 fold=5 2-6-6-2-1 | epoch=  15 | eta RMSE=3.2244 p.p. | Pout RMSE=171.17 W
+[097/250] rep=04 fold=5 2-6-4-2-1 | epoch=  17 | eta RMSE=3.9505 p.p. | Pout RMSE=163.31 W
+[098/250] rep=04 fold=5 2-4-2-3-1 | epoch=  11 | eta RMSE=4.6032 p.p. | Pout RMSE=177.78 W
+[099/250] rep=04 fold=5 2-5-4-2-1 | epoch=  17 | eta RMSE=1.8919 p.p. | Pout RMSE=137.46 W
+[100/250] rep=04 fold=5 2-5-6-2-1 | epoch=  16 | eta RMSE=4.0954 p.p. | Pout RMSE=162.32 W
+
+==============================================================================
+REPETICAO 5/10 | seed=202
+==============================================================================
+[101/250] rep=05 fold=1 2-6-6-2-1 | epoch=   7 | eta RMSE=9.5534 p.p. | Pout RMSE=468.21 W
+[102/250] rep=05 fold=1 2-6-4-2-1 | epoch=  17 | eta RMSE=8.5004 p.p. | Pout RMSE=331.75 W
+[103/250] rep=05 fold=1 2-4-2-3-1 | epoch=  14 | eta RMSE=8.5229 p.p. | Pout RMSE=340.80 W
+[104/250] rep=05 fold=1 2-5-4-2-1 | epoch=  29 | eta RMSE=8.0722 p.p. | Pout RMSE=377.26 W
+[105/250] rep=05 fold=1 2-5-6-2-1 | epoch=  36 | eta RMSE=6.9934 p.p. | Pout RMSE=280.25 W
+[106/250] rep=05 fold=2 2-6-6-2-1 | epoch=1000 | eta RMSE=2.1382 p.p. | Pout RMSE=75.91 W
+[107/250] rep=05 fold=2 2-6-4-2-1 | epoch=1000 | eta RMSE=2.1643 p.p. | Pout RMSE=75.53 W
+[108/250] rep=05 fold=2 2-4-2-3-1 | epoch=1000 | eta RMSE=2.0290 p.p. | Pout RMSE=69.76 W
+[109/250] rep=05 fold=2 2-5-4-2-1 | epoch=1000 | eta RMSE=2.0140 p.p. | Pout RMSE=67.72 W
+[110/250] rep=05 fold=2 2-5-6-2-1 | epoch=1000 | eta RMSE=2.1832 p.p. | Pout RMSE=77.21 W
+[111/250] rep=05 fold=3 2-6-6-2-1 | epoch=1000 | eta RMSE=1.0467 p.p. | Pout RMSE=56.12 W
+[112/250] rep=05 fold=3 2-6-4-2-1 | epoch=1000 | eta RMSE=1.1172 p.p. | Pout RMSE=63.32 W
+[113/250] rep=05 fold=3 2-4-2-3-1 | epoch=1000 | eta RMSE=0.9901 p.p. | Pout RMSE=46.15 W
+[114/250] rep=05 fold=3 2-5-4-2-1 | epoch=1000 | eta RMSE=0.9574 p.p. | Pout RMSE=43.40 W
+[115/250] rep=05 fold=3 2-5-6-2-1 | epoch=1000 | eta RMSE=1.0663 p.p. | Pout RMSE=56.06 W
+[116/250] rep=05 fold=4 2-6-6-2-1 | epoch=  14 | eta RMSE=11.8003 p.p. | Pout RMSE=206.46 W
+[117/250] rep=05 fold=4 2-6-4-2-1 | epoch=  14 | eta RMSE=10.9102 p.p. | Pout RMSE=181.35 W
+[118/250] rep=05 fold=4 2-4-2-3-1 | epoch=  20 | eta RMSE=6.6471 p.p. | Pout RMSE=126.78 W
+[119/250] rep=05 fold=4 2-5-4-2-1 | epoch=1000 | eta RMSE=4.7403 p.p. | Pout RMSE=73.85 W
+[120/250] rep=05 fold=4 2-5-6-2-1 | epoch=1000 | eta RMSE=4.6044 p.p. | Pout RMSE=73.43 W
+[121/250] rep=05 fold=5 2-6-6-2-1 | epoch=   6 | eta RMSE=7.8207 p.p. | Pout RMSE=244.59 W
+[122/250] rep=05 fold=5 2-6-4-2-1 | epoch=1000 | eta RMSE=1.6070 p.p. | Pout RMSE=84.87 W
+[123/250] rep=05 fold=5 2-4-2-3-1 | epoch=1000 | eta RMSE=1.5729 p.p. | Pout RMSE=85.58 W
+[124/250] rep=05 fold=5 2-5-4-2-1 | epoch=1000 | eta RMSE=1.6070 p.p. | Pout RMSE=87.68 W
+[125/250] rep=05 fold=5 2-5-6-2-1 | epoch= 926 | eta RMSE=1.6149 p.p. | Pout RMSE=89.86 W
+
+==============================================================================
+REPETICAO 6/10 | seed=303
+==============================================================================
+[126/250] rep=06 fold=1 2-6-6-2-1 | epoch= 183 | eta RMSE=1.2944 p.p. | Pout RMSE=82.92 W
+[127/250] rep=06 fold=1 2-6-4-2-1 | epoch= 200 | eta RMSE=1.2126 p.p. | Pout RMSE=67.34 W
+[128/250] rep=06 fold=1 2-4-2-3-1 | epoch= 299 | eta RMSE=1.4935 p.p. | Pout RMSE=54.44 W
+[129/250] rep=06 fold=1 2-5-4-2-1 | epoch= 305 | eta RMSE=0.9567 p.p. | Pout RMSE=51.89 W
+[130/250] rep=06 fold=1 2-5-6-2-1 | epoch= 252 | eta RMSE=0.9602 p.p. | Pout RMSE=60.88 W
+[131/250] rep=06 fold=2 2-6-6-2-1 | epoch= 371 | eta RMSE=6.6757 p.p. | Pout RMSE=116.48 W
+[132/250] rep=06 fold=2 2-6-4-2-1 | epoch=  14 | eta RMSE=7.3770 p.p. | Pout RMSE=177.15 W
+[133/250] rep=06 fold=2 2-4-2-3-1 | epoch=  13 | eta RMSE=8.9200 p.p. | Pout RMSE=199.58 W
+[134/250] rep=06 fold=2 2-5-4-2-1 | epoch=  14 | eta RMSE=7.3807 p.p. | Pout RMSE=181.78 W
+[135/250] rep=06 fold=2 2-5-6-2-1 | epoch=  12 | eta RMSE=7.2852 p.p. | Pout RMSE=200.37 W
+[136/250] rep=06 fold=3 2-6-6-2-1 | epoch= 465 | eta RMSE=7.0885 p.p. | Pout RMSE=93.55 W
+[137/250] rep=06 fold=3 2-6-4-2-1 | epoch= 725 | eta RMSE=7.1453 p.p. | Pout RMSE=99.35 W
+[138/250] rep=06 fold=3 2-4-2-3-1 | epoch= 792 | eta RMSE=6.9403 p.p. | Pout RMSE=81.97 W
+[139/250] rep=06 fold=3 2-5-4-2-1 | epoch= 263 | eta RMSE=7.1233 p.p. | Pout RMSE=96.24 W
+[140/250] rep=06 fold=3 2-5-6-2-1 | epoch= 580 | eta RMSE=7.1300 p.p. | Pout RMSE=96.95 W
+[141/250] rep=06 fold=4 2-6-6-2-1 | epoch=1000 | eta RMSE=1.4859 p.p. | Pout RMSE=60.73 W
+[142/250] rep=06 fold=4 2-6-4-2-1 | epoch=1000 | eta RMSE=1.4001 p.p. | Pout RMSE=58.73 W
+[143/250] rep=06 fold=4 2-4-2-3-1 | epoch=1000 | eta RMSE=1.4074 p.p. | Pout RMSE=62.12 W
+[144/250] rep=06 fold=4 2-5-4-2-1 | epoch=1000 | eta RMSE=1.2885 p.p. | Pout RMSE=56.68 W
+[145/250] rep=06 fold=4 2-5-6-2-1 | epoch=1000 | eta RMSE=1.5533 p.p. | Pout RMSE=62.55 W
+[146/250] rep=06 fold=5 2-6-6-2-1 | epoch= 562 | eta RMSE=0.9386 p.p. | Pout RMSE=45.10 W
+[147/250] rep=06 fold=5 2-6-4-2-1 | epoch= 363 | eta RMSE=0.9703 p.p. | Pout RMSE=49.22 W
+[148/250] rep=06 fold=5 2-4-2-3-1 | epoch=  17 | eta RMSE=3.6861 p.p. | Pout RMSE=278.37 W
+[149/250] rep=06 fold=5 2-5-4-2-1 | epoch= 259 | eta RMSE=0.9826 p.p. | Pout RMSE=47.57 W
+[150/250] rep=06 fold=5 2-5-6-2-1 | epoch=  23 | eta RMSE=2.6106 p.p. | Pout RMSE=224.72 W
+
+==============================================================================
+REPETICAO 7/10 | seed=404
+==============================================================================
+[151/250] rep=07 fold=1 2-6-6-2-1 | epoch=  19 | eta RMSE=8.4022 p.p. | Pout RMSE=194.85 W
+[152/250] rep=07 fold=1 2-6-4-2-1 | epoch=  45 | eta RMSE=10.4399 p.p. | Pout RMSE=206.47 W
+[153/250] rep=07 fold=1 2-4-2-3-1 | epoch=1000 | eta RMSE=5.3337 p.p. | Pout RMSE=73.87 W
+[154/250] rep=07 fold=1 2-5-4-2-1 | epoch=  23 | eta RMSE=9.5539 p.p. | Pout RMSE=211.63 W
+[155/250] rep=07 fold=1 2-5-6-2-1 | epoch=1000 | eta RMSE=5.0986 p.p. | Pout RMSE=71.70 W
+[156/250] rep=07 fold=2 2-6-6-2-1 | epoch=  78 | eta RMSE=7.7762 p.p. | Pout RMSE=272.42 W
+[157/250] rep=07 fold=2 2-6-4-2-1 | epoch=   8 | eta RMSE=5.2453 p.p. | Pout RMSE=287.43 W
+[158/250] rep=07 fold=2 2-4-2-3-1 | epoch=   7 | eta RMSE=9.4119 p.p. | Pout RMSE=614.68 W
+[159/250] rep=07 fold=2 2-5-4-2-1 | epoch=  17 | eta RMSE=5.3654 p.p. | Pout RMSE=317.35 W
+[160/250] rep=07 fold=2 2-5-6-2-1 | epoch= 266 | eta RMSE=6.7184 p.p. | Pout RMSE=177.37 W
+[161/250] rep=07 fold=3 2-6-6-2-1 | epoch=   2 | eta RMSE=12.6963 p.p. | Pout RMSE=602.78 W
+[162/250] rep=07 fold=3 2-6-4-2-1 | epoch=   3 | eta RMSE=6.4249 p.p. | Pout RMSE=337.03 W
+[163/250] rep=07 fold=3 2-4-2-3-1 | epoch=1000 | eta RMSE=1.8083 p.p. | Pout RMSE=79.99 W
+[164/250] rep=07 fold=3 2-5-4-2-1 | epoch=   3 | eta RMSE=10.6647 p.p. | Pout RMSE=574.65 W
+[165/250] rep=07 fold=3 2-5-6-2-1 | epoch=   6 | eta RMSE=6.0328 p.p. | Pout RMSE=481.76 W
+[166/250] rep=07 fold=4 2-6-6-2-1 | epoch=1000 | eta RMSE=0.6628 p.p. | Pout RMSE=48.61 W
+[167/250] rep=07 fold=4 2-6-4-2-1 | epoch=1000 | eta RMSE=0.7357 p.p. | Pout RMSE=47.47 W
+[168/250] rep=07 fold=4 2-4-2-3-1 | epoch=1000 | eta RMSE=0.7676 p.p. | Pout RMSE=48.71 W
+[169/250] rep=07 fold=4 2-5-4-2-1 | epoch=1000 | eta RMSE=0.7123 p.p. | Pout RMSE=50.86 W
+[170/250] rep=07 fold=4 2-5-6-2-1 | epoch=1000 | eta RMSE=0.6978 p.p. | Pout RMSE=50.78 W
+[171/250] rep=07 fold=5 2-6-6-2-1 | epoch=1000 | eta RMSE=6.6153 p.p. | Pout RMSE=125.35 W
+[172/250] rep=07 fold=5 2-6-4-2-1 | epoch= 363 | eta RMSE=7.2661 p.p. | Pout RMSE=121.23 W
+[173/250] rep=07 fold=5 2-4-2-3-1 | epoch= 555 | eta RMSE=6.9498 p.p. | Pout RMSE=93.35 W
+[174/250] rep=07 fold=5 2-5-4-2-1 | epoch=1000 | eta RMSE=7.1819 p.p. | Pout RMSE=93.66 W
+[175/250] rep=07 fold=5 2-5-6-2-1 | epoch=1000 | eta RMSE=7.0614 p.p. | Pout RMSE=94.63 W
+
+==============================================================================
+REPETICAO 8/10 | seed=505
+==============================================================================
+[176/250] rep=08 fold=1 2-6-6-2-1 | epoch=   9 | eta RMSE=5.3447 p.p. | Pout RMSE=418.66 W
+[177/250] rep=08 fold=1 2-6-4-2-1 | epoch=  11 | eta RMSE=4.2215 p.p. | Pout RMSE=303.16 W
+[178/250] rep=08 fold=1 2-4-2-3-1 | epoch=  11 | eta RMSE=3.9984 p.p. | Pout RMSE=219.81 W
+[179/250] rep=08 fold=1 2-5-4-2-1 | epoch=  24 | eta RMSE=4.3109 p.p. | Pout RMSE=277.77 W
+[180/250] rep=08 fold=1 2-5-6-2-1 | epoch=  18 | eta RMSE=4.1295 p.p. | Pout RMSE=328.19 W
+[181/250] rep=08 fold=2 2-6-6-2-1 | epoch=   6 | eta RMSE=4.5614 p.p. | Pout RMSE=168.34 W
+[182/250] rep=08 fold=2 2-6-4-2-1 | epoch=  19 | eta RMSE=1.6567 p.p. | Pout RMSE=72.21 W
+[183/250] rep=08 fold=2 2-4-2-3-1 | epoch=  14 | eta RMSE=2.6851 p.p. | Pout RMSE=110.10 W
+[184/250] rep=08 fold=2 2-5-4-2-1 | epoch=  11 | eta RMSE=2.8433 p.p. | Pout RMSE=107.59 W
+[185/250] rep=08 fold=2 2-5-6-2-1 | epoch=   9 | eta RMSE=3.0427 p.p. | Pout RMSE=121.37 W
+[186/250] rep=08 fold=3 2-6-6-2-1 | epoch=  19 | eta RMSE=6.7318 p.p. | Pout RMSE=198.83 W
+[187/250] rep=08 fold=3 2-6-4-2-1 | epoch= 604 | eta RMSE=7.6262 p.p. | Pout RMSE=115.05 W
+[188/250] rep=08 fold=3 2-4-2-3-1 | epoch=  69 | eta RMSE=7.1328 p.p. | Pout RMSE=113.33 W
+[189/250] rep=08 fold=3 2-5-4-2-1 | epoch=  46 | eta RMSE=5.3689 p.p. | Pout RMSE=141.78 W
+[190/250] rep=08 fold=3 2-5-6-2-1 | epoch=  26 | eta RMSE=5.8712 p.p. | Pout RMSE=184.98 W
+[191/250] rep=08 fold=4 2-6-6-2-1 | epoch=   6 | eta RMSE=1.7604 p.p. | Pout RMSE=139.97 W
+[192/250] rep=08 fold=4 2-6-4-2-1 | epoch=  31 | eta RMSE=6.0534 p.p. | Pout RMSE=310.89 W
+[193/250] rep=08 fold=4 2-4-2-3-1 | epoch=   9 | eta RMSE=5.0947 p.p. | Pout RMSE=275.91 W
+[194/250] rep=08 fold=4 2-5-4-2-1 | epoch= 280 | eta RMSE=1.0954 p.p. | Pout RMSE=50.83 W
+[195/250] rep=08 fold=4 2-5-6-2-1 | epoch= 716 | eta RMSE=1.4238 p.p. | Pout RMSE=60.75 W
+[196/250] rep=08 fold=5 2-6-6-2-1 | epoch= 580 | eta RMSE=7.0427 p.p. | Pout RMSE=85.72 W
+[197/250] rep=08 fold=5 2-6-4-2-1 | epoch=  65 | eta RMSE=7.6490 p.p. | Pout RMSE=155.84 W
+[198/250] rep=08 fold=5 2-4-2-3-1 | epoch= 851 | eta RMSE=6.9121 p.p. | Pout RMSE=90.77 W
+[199/250] rep=08 fold=5 2-5-4-2-1 | epoch=  20 | eta RMSE=10.8130 p.p. | Pout RMSE=323.38 W
+[200/250] rep=08 fold=5 2-5-6-2-1 | epoch=  13 | eta RMSE=10.7130 p.p. | Pout RMSE=317.57 W
+
+==============================================================================
+REPETICAO 9/10 | seed=606
+==============================================================================
+[201/250] rep=09 fold=1 2-6-6-2-1 | epoch= 209 | eta RMSE=1.4805 p.p. | Pout RMSE=85.72 W
+[202/250] rep=09 fold=1 2-6-4-2-1 | epoch= 188 | eta RMSE=1.2999 p.p. | Pout RMSE=67.61 W
+[203/250] rep=09 fold=1 2-4-2-3-1 | epoch=   7 | eta RMSE=2.2282 p.p. | Pout RMSE=172.93 W
+[204/250] rep=09 fold=1 2-5-4-2-1 | epoch= 215 | eta RMSE=1.4181 p.p. | Pout RMSE=84.92 W
+[205/250] rep=09 fold=1 2-5-6-2-1 | epoch= 193 | eta RMSE=1.4786 p.p. | Pout RMSE=94.19 W
+[206/250] rep=09 fold=2 2-6-6-2-1 | epoch=  12 | eta RMSE=9.9731 p.p. | Pout RMSE=198.29 W
+[207/250] rep=09 fold=2 2-6-4-2-1 | epoch=  12 | eta RMSE=9.9306 p.p. | Pout RMSE=186.09 W
+[208/250] rep=09 fold=2 2-4-2-3-1 | epoch=  39 | eta RMSE=7.8305 p.p. | Pout RMSE=113.31 W
+[209/250] rep=09 fold=2 2-5-4-2-1 | epoch= 514 | eta RMSE=7.0781 p.p. | Pout RMSE=87.25 W
+[210/250] rep=09 fold=2 2-5-6-2-1 | epoch=  11 | eta RMSE=9.3821 p.p. | Pout RMSE=220.08 W
+[211/250] rep=09 fold=3 2-6-6-2-1 | epoch=1000 | eta RMSE=5.8309 p.p. | Pout RMSE=89.90 W
+[212/250] rep=09 fold=3 2-6-4-2-1 | epoch=1000 | eta RMSE=5.8116 p.p. | Pout RMSE=88.05 W
+[213/250] rep=09 fold=3 2-4-2-3-1 | epoch= 221 | eta RMSE=6.3462 p.p. | Pout RMSE=134.96 W
+[214/250] rep=09 fold=3 2-5-4-2-1 | epoch=1000 | eta RMSE=5.8396 p.p. | Pout RMSE=88.27 W
+[215/250] rep=09 fold=3 2-5-6-2-1 | epoch=1000 | eta RMSE=7.1970 p.p. | Pout RMSE=141.27 W
+[216/250] rep=09 fold=4 2-6-6-2-1 | epoch=  11 | eta RMSE=5.3249 p.p. | Pout RMSE=209.20 W
+[217/250] rep=09 fold=4 2-6-4-2-1 | epoch=   9 | eta RMSE=6.3223 p.p. | Pout RMSE=208.29 W
+[218/250] rep=09 fold=4 2-4-2-3-1 | epoch=  13 | eta RMSE=7.8686 p.p. | Pout RMSE=280.92 W
+[219/250] rep=09 fold=4 2-5-4-2-1 | epoch=  12 | eta RMSE=6.9266 p.p. | Pout RMSE=291.59 W
+[220/250] rep=09 fold=4 2-5-6-2-1 | epoch=  14 | eta RMSE=7.3227 p.p. | Pout RMSE=253.62 W
+[221/250] rep=09 fold=5 2-6-6-2-1 | epoch=  16 | eta RMSE=4.7046 p.p. | Pout RMSE=322.81 W
+[222/250] rep=09 fold=5 2-6-4-2-1 | epoch=  22 | eta RMSE=4.6084 p.p. | Pout RMSE=303.29 W
+[223/250] rep=09 fold=5 2-4-2-3-1 | epoch=  74 | eta RMSE=3.5945 p.p. | Pout RMSE=273.37 W
+[224/250] rep=09 fold=5 2-5-4-2-1 | epoch=  31 | eta RMSE=3.8144 p.p. | Pout RMSE=282.08 W
+[225/250] rep=09 fold=5 2-5-6-2-1 | epoch=  22 | eta RMSE=4.0757 p.p. | Pout RMSE=299.56 W
+
+==============================================================================
+REPETICAO 10/10 | seed=707
+==============================================================================
+[226/250] rep=10 fold=1 2-6-6-2-1 | epoch=   6 | eta RMSE=10.0500 p.p. | Pout RMSE=363.23 W
+[227/250] rep=10 fold=1 2-6-4-2-1 | epoch=1000 | eta RMSE=2.5438 p.p. | Pout RMSE=62.36 W
+[228/250] rep=10 fold=1 2-4-2-3-1 | epoch=  10 | eta RMSE=11.8220 p.p. | Pout RMSE=238.53 W
+[229/250] rep=10 fold=1 2-5-4-2-1 | epoch=1000 | eta RMSE=2.6519 p.p. | Pout RMSE=63.58 W
+[230/250] rep=10 fold=1 2-5-6-2-1 | epoch=1000 | eta RMSE=2.9591 p.p. | Pout RMSE=78.24 W
+[231/250] rep=10 fold=2 2-6-6-2-1 | epoch=1000 | eta RMSE=1.8774 p.p. | Pout RMSE=77.43 W
+[232/250] rep=10 fold=2 2-6-4-2-1 | epoch=  23 | eta RMSE=6.2863 p.p. | Pout RMSE=280.37 W
+[233/250] rep=10 fold=2 2-4-2-3-1 | epoch=  30 | eta RMSE=5.2868 p.p. | Pout RMSE=234.31 W
+[234/250] rep=10 fold=2 2-5-4-2-1 | epoch=1000 | eta RMSE=1.8029 p.p. | Pout RMSE=76.13 W
+[235/250] rep=10 fold=2 2-5-6-2-1 | epoch=1000 | eta RMSE=1.9395 p.p. | Pout RMSE=82.70 W
+[236/250] rep=10 fold=3 2-6-6-2-1 | epoch=1000 | eta RMSE=1.4776 p.p. | Pout RMSE=71.34 W
+[237/250] rep=10 fold=3 2-6-4-2-1 | epoch=1000 | eta RMSE=1.4866 p.p. | Pout RMSE=71.35 W
+[238/250] rep=10 fold=3 2-4-2-3-1 | epoch=1000 | eta RMSE=1.4029 p.p. | Pout RMSE=69.71 W
+[239/250] rep=10 fold=3 2-5-4-2-1 | epoch=1000 | eta RMSE=1.4285 p.p. | Pout RMSE=69.58 W
+[240/250] rep=10 fold=3 2-5-6-2-1 | epoch=1000 | eta RMSE=1.4846 p.p. | Pout RMSE=72.38 W
+[241/250] rep=10 fold=4 2-6-6-2-1 | epoch= 868 | eta RMSE=4.3079 p.p. | Pout RMSE=65.05 W
+[242/250] rep=10 fold=4 2-6-4-2-1 | epoch= 515 | eta RMSE=5.4325 p.p. | Pout RMSE=74.82 W
+[243/250] rep=10 fold=4 2-4-2-3-1 | epoch= 976 | eta RMSE=4.9105 p.p. | Pout RMSE=66.66 W
+[244/250] rep=10 fold=4 2-5-4-2-1 | epoch= 552 | eta RMSE=4.4354 p.p. | Pout RMSE=67.21 W
+[245/250] rep=10 fold=4 2-5-6-2-1 | epoch= 829 | eta RMSE=4.3008 p.p. | Pout RMSE=67.04 W
+[246/250] rep=10 fold=5 2-6-6-2-1 | epoch= 267 | eta RMSE=2.3025 p.p. | Pout RMSE=63.41 W
+[247/250] rep=10 fold=5 2-6-4-2-1 | epoch= 436 | eta RMSE=1.9288 p.p. | Pout RMSE=54.77 W
+[248/250] rep=10 fold=5 2-4-2-3-1 | epoch= 534 | eta RMSE=1.9526 p.p. | Pout RMSE=47.83 W
+[249/250] rep=10 fold=5 2-5-4-2-1 | epoch= 492 | eta RMSE=2.3451 p.p. | Pout RMSE=60.23 W
+[250/250] rep=10 fold=5 2-5-6-2-1 | epoch= 341 | eta RMSE=2.3634 p.p. | Pout RMSE=57.57 W
+
+==============================================================================================================
+RESULTADO FINAL - REPEATED 5-FOLD CROSS-VALIDATION
+==============================================================================================================
+ ranking_cv arquitetura  parametros_treinaveis  eta_rmse_pp_mean  eta_rmse_pp_std  eta_mae_pp_mean  eta_r2_mean  pout_rmse_W_mean  pout_r2_mean  dentro_1SE
+          1   2-5-6-2-1                     68          5.505707         1.731070         2.917868     0.789265        186.917922      0.995709        True
+          2   2-6-6-2-1                     77          5.580965         1.517349         3.011437     0.787928        200.868215      0.995417        True
+          3   2-5-4-2-1                     52          5.605470         1.438309         2.859365     0.787520        189.418742      0.995832        True
+          4   2-6-4-2-1                     59          5.799136         1.096381         2.894433     0.778399        181.981748      0.996362        True
+          5   2-4-2-3-1                     35          6.209796         1.157387         3.081559     0.746126        207.514807      0.995293       False
+
+Melhor media de RMSE:
+  arquitetura : 2-5-6-2-1
+  eta RMSE    : 5.505707 +/- 1.731070 p.p.
+  eta R2      : 0.789265 +/- 0.135608
+  Pout RMSE   : 186.918 +/- 87.644 W
+  IC95 RMSE   : [4.267374; 6.744040] p.p.
+
+Limite 1-SE: 6.053120 p.p.
+Modelo selecionado pela regra 1SE: 2-5-4-2-1
+  parametros: 52
+  eta RMSE medio: 5.605470 p.p.
+  epocas finais: 270
+  parametros modelo final: 52
+
+Wilcoxon pareado vs melhor media:
+arquitetura_referencia arquitetura_comparada  rmse_ref_mean_pp  rmse_comp_mean_pp  delta_comp_menos_ref_pp  wilcoxon_stat  p_value   p_holm  significativo_0_05
+             2-5-6-2-1             2-6-6-2-1          5.505707           5.580965                 0.075258      27.000000 1.000000 1.000000               False
+             2-5-6-2-1             2-6-4-2-1          5.505707           5.799136                 0.293429      16.000000 0.275391 0.929688               False
+             2-5-6-2-1             2-4-2-3-1          5.505707           6.209796                 0.704089      15.000000 0.232422 0.929688               False
+             2-5-6-2-1             2-5-4-2-1          5.505707           5.605470                 0.099762      22.000000 0.625000 1.000000               False
+
+Resultados salvos em: /mnt/e/Equipe-Motores/Alex/DadosOracle/NesaMotors-RedeNeural/Organizado/3-EscolhendoArquitetura/resultado_cv_top5_Pdc_rpm_eta

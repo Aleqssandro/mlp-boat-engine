@@ -1,0 +1,20 @@
+{
+    "arquitetura": "2-5-4-2-1",
+    "camadas_ocultas": [
+        5,
+        4,
+        2
+    ],
+    "entradas": [
+        "Pdc_W",
+        "Speed_rpm"
+    ],
+    "saida": "eta",
+    "formula_Pdc": "Pdc_W = Voltage_V * Current_A",
+    "formula_Pout": "Pout_pred_W = Pdc_W * eta_pred",
+    "epocas_finais": 270,
+    "batch_size": 8,
+    "learning_rate": 0.01,
+    "l2": 0.0001,
+    "seed_final": 20260909
+}

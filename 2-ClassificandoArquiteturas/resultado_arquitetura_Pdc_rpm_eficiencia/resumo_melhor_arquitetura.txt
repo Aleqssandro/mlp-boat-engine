@@ -1,0 +1,23 @@
+SELEÇÃO DE ARQUITETURA MLP - EFICIÊNCIA DO MOTOR
+========================================================================
+Pdc do fabricante: VI
+Entradas: Pdc_W e Speed_rpm
+Saída: eficiência global em fração [0,1]
+
+Amostras válidas: 50
+Amostras descartadas: 1
+
+Melhor arquitetura completa: 2-6-6-2-1
+Camadas ocultas: 3
+Neurônios ocultos: 6-6-2
+Parâmetros treináveis: 77
+Val RMSE: 0.705915 p.p.
+Val MAE: 0.533987 p.p.
+Val R²: 0.906369
+
+TESTE FINAL - utilizado somente após a escolha da arquitetura
+Test RMSE: 0.436187 p.p.
+Test MAE: 0.399508 p.p.
+Test MAPE: 0.498418 %
+Test R²: 0.995203
+Test erro máximo: 0.664871 p.p.

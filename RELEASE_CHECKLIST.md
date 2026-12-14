@@ -12,5 +12,5 @@
 - [x] requirements.txt presente
 - [x] Dicionário de dados presente
 - [x] Validação automática da release presente
-- [ ] Workflow de reconstrução concluído com sucesso no commit final
+- [x] Workflow de reconstrução concluído com sucesso no commit final
 - [ ] DOI Zenodo gerado após a publicação da GitHub Release

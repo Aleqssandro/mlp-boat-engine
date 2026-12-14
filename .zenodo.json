@@ -1,0 +1,26 @@
+{
+  "title": "MLP Boat Engine: Electromechanical Estimation for an Amazonian Electric River Boat",
+  "upload_type": "software",
+  "description": "Research software, measurement data, trained model, and reproducibility artifacts for MLP-based estimation of controller-motor electromechanical efficiency, mechanical power, and torque in an Amazonian electric river boat.",
+  "creators": [
+    {
+      "name": "Farias, Aleqssandro Alexandre de Oliveira"
+    }
+  ],
+  "access_right": "open",
+  "keywords": [
+    "multilayer perceptron",
+    "electric river boat",
+    "electric propulsion",
+    "electromechanical efficiency",
+    "torque estimation",
+    "Amazon"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Aleqssandro/mlp-boat-engine",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

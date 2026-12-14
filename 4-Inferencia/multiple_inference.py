@@ -3,159 +3,109 @@ import pandas as pd
 import joblib
 import tensorflow as tf
 from pathlib import Path
+from sklearn.neighbors import NearestNeighbors
+from sklearn.preprocessing import StandardScaler
 
+ROOT = Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT / "0-Dados"
+STAGE1_DIR = ROOT / "1-EscolhaBanco" / "escolhaBanco_Pdc_rpm"
+RESULTS_DIR = Path(__file__).resolve().parent / "results"
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
-# ============================================================
-# ARQUIVOS
-# ============================================================
+DATA_FILE = DATA_DIR / "DadosEZboalt.xls"
+MODEL_FILE = DATA_DIR / "modelo_final_cv.keras"
+SCALER_FILE = DATA_DIR / "scaler_X_final.pkl"
+MANUFACTURER_FILE = STAGE1_DIR / "dados_processados" / "fabricante_limpo.csv"
+OUTPUT_FILE = RESULTS_DIR / "dados_campo_com_inferencia.csv"
 
-PROJECT_PATH = Path(__file__).parent.resolve()
-ARQUIVO_DADOS = PROJECT_PATH / "dados" / "DadosEZboalt.xls"
+SHEET_NAME = "Sport 3"
+FEATURES = ["Pdc_W", "Speed_rpm"]
 
-MODEL_PATH = PROJECT_PATH / "model" / "modelo_final_cv.keras"
-SCALER_PATH = PROJECT_PATH / "model" / "scaler_X_final.pkl"
+for path in (DATA_FILE, MODEL_FILE, SCALER_FILE, MANUFACTURER_FILE):
+    if not path.exists():
+        raise FileNotFoundError(f"Arquivo não encontrado: {path}")
 
-RESULTS_PATH = PROJECT_PATH / "results"
-RESULTS = RESULTS_PATH / "dados_campo_com_inferencia.csv"
+model = tf.keras.models.load_model(MODEL_FILE)
+model_scaler = joblib.load(SCALER_FILE)
 
-RESULTS_PATH.mkdir(parents=True, exist_ok=True)
+df = pd.read_excel(DATA_FILE, sheet_name=SHEET_NAME, engine="xlrd")
 
-# ============================================================
-# CARREGAMENTO
-# ============================================================
+def find_column(columns, candidates):
+    normalized = {str(c).strip().lower(): c for c in columns}
+    for candidate in candidates:
+        key = candidate.strip().lower()
+        if key in normalized:
+            return normalized[key]
+    raise KeyError(f"Nenhuma das colunas {candidates} foi encontrada.")
 
-modelo = tf.keras.models.load_model(
-    MODEL_PATH
-)
+col_v = find_column(df.columns, ["Volt(v)", "Volt(V)", "Voltage(V)", "Voltage"])
+col_i = find_column(df.columns, ["Current(a)", "Current(A)", "Current"])
+col_n = find_column(df.columns, ["Motor Speed(rpm)", "Speed_rpm", "RPM"])
 
-scaler = joblib.load(
-    SCALER_PATH
-)
+for col in (col_v, col_i, col_n):
+    df[col] = pd.to_numeric(df[col], errors="coerce")
 
-df = pd.read_excel(
-    ARQUIVO_DADOS, 
-    sheet_name='Sport 3'
-)
+df["Pdc_W"] = df[col_v] * df[col_i]
+df["Speed_rpm"] = df[col_n]
 
-df["Volt(v)"] = pd.to_numeric(
-    df["Volt(v)"],
-    errors="coerce"
-)
-
-df["Current(a)"] = pd.to_numeric(
-    df["Current(a)"],
-    errors="coerce"
-)
-
-df["Motor Speed(rpm)"] = pd.to_numeric(
-    df["Motor Speed(rpm)"],
-    errors="coerce"
-)
-
-
-# ============================================================
-# GRANDEZAS DE ENTRADA
-# ============================================================
-
-df["Pdc_W"] = (
-    df["Volt(v)"]
-    *
-    df["Current(a)"]
-)
-
-df["Speed_rpm"] = (
-    df["Motor Speed(rpm)"]
-)
-
-
-# ============================================================
-# FILTRAGEM
-# ============================================================
-
-mascara_valida = (
+valid = (
     np.isfinite(df["Pdc_W"])
-    &
-    np.isfinite(df["Speed_rpm"])
-    &
-    (df["Pdc_W"] > 0)
-    &
-    (df["Speed_rpm"] > 0)
+    & np.isfinite(df["Speed_rpm"])
+    & (df["Pdc_W"] > 0)
+    & (df["Speed_rpm"] > 0)
 )
 
-df_validos = df.loc[
-    mascara_valida
-].copy()
+field = df.loc[valid].copy().reset_index(drop=True)
+X = field[FEATURES].to_numpy(dtype=np.float32)
 
-
-# ============================================================
-# ENTRADA DA RNA
-# ============================================================
-
-X = df_validos[
-    [
-        "Pdc_W",
-        "Speed_rpm"
-    ]
-].to_numpy(
-    dtype=np.float32
-)
-
-
-# ============================================================
-# MESMO SCALER DO TREINAMENTO
-# ============================================================
-
-X_scaled = scaler.transform(X)
-
-
-# ============================================================
-# INFERENCIA
-# ============================================================
-
-eta_pred = modelo(
-    X_scaled,
-    training=False
+eta_pred = model(
+    model_scaler.transform(X),
+    training=False,
 ).numpy().reshape(-1)
 
+eta_pred = np.clip(eta_pred, 0.0, 1.0)
 
-eta_pred = np.clip(
-    eta_pred,
-    0.0,
-    1.0
+field["eta_pred"] = eta_pred
+field["Eff_pred_percent"] = 100.0 * eta_pred
+field["Pmech_pred_W"] = field["Pdc_W"] * eta_pred
+field["Pout_pred_W"] = field["Pmech_pred_W"]
+field["Torque_pred_Nm"] = (
+    30.0 * field["Pmech_pred_W"]
+    / (np.pi * field["Speed_rpm"])
 )
 
+manufacturer = pd.read_csv(MANUFACTURER_FILE, encoding="utf-8-sig")
+X_fab = manufacturer[FEATURES].to_numpy(dtype=float)
 
-# ============================================================
-# RESULTADOS
-# ============================================================
+domain_scaler = StandardScaler()
+X_fab_norm = domain_scaler.fit_transform(X_fab)
 
-df_validos["eta_pred"] = eta_pred
+nn_self = NearestNeighbors(n_neighbors=2, metric="euclidean")
+nn_self.fit(X_fab_norm)
+dist_self, _ = nn_self.kneighbors(X_fab_norm)
+threshold = float(np.percentile(dist_self[:, 1], 95))
 
-df_validos["Eff_pred_percent"] = (eta_pred * 100.0)
-
-df_validos["Pout_pred_W"] = (df_validos["Pdc_W"]*df_validos["eta_pred"])
-
-df_validos["Torque_pred_Nm"] = ((30 * df_validos["Pout_pred_W"]) / (np.pi*df_validos["Speed_rpm"]))
-
-
-# ============================================================
-# SALVAR
-# ============================================================
-
-df_validos.to_csv(
-    RESULTS,
-    index=False
+nn_domain = NearestNeighbors(n_neighbors=1, metric="euclidean")
+nn_domain.fit(X_fab_norm)
+dist_field, _ = nn_domain.kneighbors(
+    domain_scaler.transform(field[FEATURES].to_numpy(dtype=float))
 )
 
+field["Domain_distance_Pdc_rpm"] = dist_field[:, 0]
+field["Domain_threshold_P95"] = threshold
+field["In_Domain_Pdc_rpm"] = field["Domain_distance_Pdc_rpm"] <= threshold
 
+field.to_csv(OUTPUT_FILE, index=False)
+
+print(f"Ensaio: {SHEET_NAME}")
+print(f"Amostras válidas: {len(field)}")
+print(f"Limiar P95 do domínio: {threshold:.6f}")
 print(
-    df_validos[
-        [
-            "Pdc_W",
-            "Speed_rpm",
-            "Eff_pred_percent",
-            "Pout_pred_W",
-            "Torque_pred_Nm"
-        ]
-    ].head(20)
+    "In-domain: "
+    f"{int(field['In_Domain_Pdc_rpm'].sum())}/{len(field)} "
+    f"({100*field['In_Domain_Pdc_rpm'].mean():.2f} %)"
 )
+print(f"Eficiência média: {field['Eff_pred_percent'].mean():.3f} %")
+print(f"Potência mecânica média: {field['Pmech_pred_W'].mean()/1000:.3f} kW")
+print(f"Torque médio: {field['Torque_pred_Nm'].mean():.3f} N m")
+print(f"Resultado salvo em: {OUTPUT_FILE}")

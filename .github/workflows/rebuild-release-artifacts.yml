@@ -6,13 +6,21 @@ on:
     branches:
       - main
     paths:
-      - "0-Dados/**"
+      - "0-Dados/*.xls"
+      - "0-Dados/*.xlsx"
+      - "0-Dados/*.csv"
+      - "0-Dados/*.keras"
+      - "0-Dados/*.pkl"
       - "1-EscolhaBanco/analise_escolha_banco.py"
-      - "4-Inferencia/**"
-      - "5-Graficos/**"
+      - "4-Inferencia/*.py"
+      - "5-Graficos/*.py"
       - "scripts/validate_release.py"
       - "requirements.txt"
       - ".github/workflows/rebuild-release-artifacts.yml"
+
+concurrency:
+  group: rebuild-release-artifacts-main
+  cancel-in-progress: true
 
 permissions:
   contents: write
@@ -24,6 +32,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -61,11 +71,12 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add             1-EscolhaBanco/execucao.log             1-EscolhaBanco/escolhaBanco_Pdc_rpm             4-Inferencia/results             graficos
+          git add             environment-ci.txt             1-EscolhaBanco/execucao.log             1-EscolhaBanco/escolhaBanco_Pdc_rpm             4-Inferencia/results             graficos
 
           if git diff --cached --quiet; then
             echo "No generated artifacts changed."
           else
             git commit -m "chore: rebuild v1.0.0 reproducibility artifacts"
-            git push
+            git pull --rebase origin main
+            git push origin HEAD:main
           fi

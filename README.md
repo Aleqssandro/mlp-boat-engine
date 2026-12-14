@@ -1,92 +1,121 @@
-# MLP Boat Engine — Estimação de Desempenho de Embarcação Elétrica
+# MLP Boat Engine
 
-Este repositório reúne os dados, scripts e resultados utilizados no desenvolvimento de uma metodologia baseada em **Multilayer Perceptron (MLP)** para análise do desempenho de uma embarcação elétrica fluvial.
+Repositório de dados, código e artefatos de reprodutibilidade do estudo **MLP-Assisted Estimation of Electromechanical Efficiency, Torque, and Mechanical Power in an Amazonian Electric River Boat**.
 
-O fluxo de processamento utiliza dados experimentais da embarcação e dados de referência do fabricante do motor para selecionar o ensaio de campo mais compatível, avaliar diferentes arquiteturas de redes neurais, selecionar o modelo com melhor compromisso entre desempenho e complexidade e realizar a inferência das grandezas eletromecânicas.
+A metodologia utiliza uma Multilayer Perceptron (MLP) para estimar a eficiência eletromecânica global do conjunto controlador–motor a partir de duas variáveis:
 
-A MLP utiliza como entradas:
+```text
+Pdc_W
+Speed_rpm
+```
 
-\[
-P_{dc}=V_{dc}I_{dc}
-\]
+A potência DC é reconstruída de forma consistente no conjunto de referência e nos ensaios de campo:
 
-e a velocidade de rotação do motor \(n\), estimando a eficiência global do conjunto controlador–motor. A partir dessa estimativa são calculadas a potência mecânica e o torque.
+```text
+Pdc_W = Voltage_V * Current_A
+```
 
-## Estrutura do repositório
+A MLP estima diretamente a eficiência. A potência mecânica e o torque são derivados posteriormente:
+
+```text
+Pmech = Pdc * eta
+T = 30 * Pmech / (pi * rpm)
+```
+
+## Estrutura
 
 ```text
 mlp-boat-engine/
-│
 ├── 0-Dados/
+│   ├── DadosEZboalt.xls
+│   ├── DadosHioki.xlsx
+│   ├── full_complete_dataset_51pts.csv
 │   ├── modelo_final_cv.keras
-│   └── scaler_X_final.pkl
-│
+│   ├── scaler_X_final.pkl
+│   └── README.md
 ├── 1-EscolhaBanco/
 │   ├── analise_escolha_banco.py
-│   ├── execucao.log
 │   └── escolhaBanco_Pdc_rpm/
-│       ├── dados_processados/
-│       ├── dados_descartados/
-│       ├── graficos/
-│       ├── ranking_similaridade_Pdc_rpm.csv
-│       └── relatorio_escolha_banco_Pdc_rpm.txt
-│
 ├── 2-ClassificandoArquiteturas/
 │   ├── escolha_de_arquitetura.py
-│   ├── execucao.log
 │   └── resultado_arquitetura_Pdc_rpm_eficiencia/
-│       ├── resultados_arquiteturas_mlp_Pdc_rpm_eta.csv
-│       ├── melhor_modelo_eficiencia.keras
-│       ├── scaler_X_Pdc_rpm.pkl
-│       └── teste_final_melhor_modelo.csv
-│
 ├── 3-EscolhendoArquitetura/
 │   ├── validacao_cruzada_top5_Pdc_rpm_eta.py
-│   ├── execucao.log
 │   └── resultado_cv_top5_Pdc_rpm_eta/
-│       ├── modelo_final_cv.keras
-│       ├── scaler_X_final.pkl
-│       ├── predicoes_oof.csv
-│       ├── resultados_por_fold.csv
-│       ├── metricas_por_repeticao.csv
-│       ├── comparacao_wilcoxon.csv
-│       ├── resumo_cv.csv
-│       └── graficos/
-│
 ├── 4-Inferencia/
 │   ├── single_inference.py
-│   └── multiple_inference.py
-│
-└── README.md
+│   ├── multiple_inference.py
+│   └── results/
+├── 5-Graficos/
+│   ├── figura08_dominio_operacional.py
+│   ├── figura09_similaridade.py
+│   ├── figura10_busca_arquiteturas.py
+│   ├── figura11_validacao_1se.py
+│   ├── figura12_desempenho_oof.py
+│   ├── figura13_mapa_eficiencia.py
+│   ├── figura14_inferencia_sport3.py
+│   └── gerar_figuras_08_14.py
+├── scripts/
+│   └── validate_release.py
+├── DATA_DICTIONARY.md
+├── DATA_NOTICE.md
+├── CITATION.cff
+├── .zenodo.json
+├── CHANGELOG.md
+├── RELEASE_CHECKLIST.md
+├── requirements.txt
+└── LICENSE
 ```
 
-## Fluxo de execução
+## Instalação
 
-### 1. Seleção do ensaio experimental
+Python 3.11 é recomendado para a release reproduzível.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+No Windows PowerShell:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+## Pipeline reproduzível
+
+### 1. Compatibilidade entre domínio de referência e ensaios de campo
 
 ```bash
 python 1-EscolhaBanco/analise_escolha_banco.py
 ```
 
-Compara os ensaios **Eco**, **Normal** e **Sport** com o domínio operacional do fabricante no espaço \(P_{dc}\times RPM\), utilizando métricas de distância, cobertura e similaridade.
+A análise utiliza `Pdc = Vdc * Idc` para fabricante e campo, padronização pelo `StandardScaler` ajustado no fabricante, distância euclidiana ao vizinho mais próximo, limiar P95, cobertura, Wasserstein e o Similarity Score composto.
 
-### 2. Busca de arquiteturas MLP
+O ensaio selecionado para inferência é **Sport 3**.
+
+### 2. Busca exaustiva das arquiteturas MLP
 
 ```bash
 python 2-ClassificandoArquiteturas/escolha_de_arquitetura.py
 ```
 
-Avalia diferentes configurações de MLP para estimação da eficiência a partir de \(P_{dc}\) e RPM.
+São avaliadas 258 arquiteturas no espaço de uma a três camadas ocultas e um a seis neurônios por camada.
 
-### 3. Validação cruzada e seleção final
+### 3. Validação cruzada repetida e seleção final
 
 ```bash
 python 3-EscolhendoArquitetura/validacao_cruzada_top5_Pdc_rpm_eta.py
 ```
 
-As cinco melhores arquiteturas são avaliadas por **Repeated 5-Fold Cross-Validation**, comparação estatística pelo teste de Wilcoxon e seleção pela regra **1SE**.
+As cinco melhores arquiteturas são avaliadas em 10 repetições de 5-fold cross-validation. A seleção final emprega a regra de um erro-padrão (1SE).
 
-A arquitetura final selecionada é:
+Arquitetura final:
 
 ```text
 2-5-4-2-1
@@ -94,70 +123,87 @@ A arquitetura final selecionada é:
 
 com 52 parâmetros treináveis.
 
-### 4. Inferência
-
-Para uma única condição de operação:
-
-```bash
-python 4-Inferencia/single_inference.py
-```
-
-Para processamento de múltiplas amostras:
+### 4. Inferência no ensaio Sport 3
 
 ```bash
 python 4-Inferencia/multiple_inference.py
 ```
 
-As principais grandezas obtidas são:
-
-- eficiência estimada;
-- potência mecânica;
-- torque.
-
-## Modelo final
-
-Os arquivos necessários para utilização do modelo treinado estão disponíveis em:
+A rotina usa os arquivos:
 
 ```text
 0-Dados/modelo_final_cv.keras
 0-Dados/scaler_X_final.pkl
 ```
 
-## Tecnologias utilizadas
+e grava:
 
-- Python
-- TensorFlow / Keras
-- scikit-learn
-- pandas
-- NumPy
-- SciPy
-- Matplotlib
-- joblib
+```text
+4-Inferencia/results/dados_campo_com_inferencia.csv
+```
 
-## Observação
+incluindo a classificação `In_Domain_Pdc_rpm` calculada pelo mesmo critério P95 da Etapa 1.
 
-Este repositório faz parte de um estudo de avaliação experimental e modelagem do sistema propulsivo de uma embarcação elétrica fluvial.
+Para uma condição individual:
 
-## Citation
+```bash
+python 4-Inferencia/single_inference.py
+```
 
-If you use the software, methodology, or results derived from this repository in academic work, please cite this repository and the associated scientific publication.
+### 5. Figuras do artigo
 
-Citation metadata are available in:
+```bash
+python 5-Graficos/gerar_figuras_08_14.py
+```
 
-- [`CITATION.cff`](CITATION.cff)
+As Figuras 8–14 são gravadas em `graficos/` em PDF e PNG.
 
-The preferred scientific citation will be updated when the associated article is published.
+## Validação da release
 
-## License and Data Usage
+Após executar as Etapas 1, 4 e 5:
 
-The original source code, algorithms, and software implementation developed in this repository are licensed under the **MIT License**.
+```bash
+python scripts/validate_release.py
+```
 
-Experimental datasets and third-party materials are **not covered by the MIT License** and remain subject to the rights of their respective owners.
+O teste verifica, entre outros pontos:
 
-Trained model weights and serialized preprocessing artifacts are subject to the conditions described in `DATA_NOTICE.md`.
+- Sport 3 como ensaio mais compatível;
+- 94% das amostras de Sport 3 classificadas como in-domain;
+- 16% de cobertura do domínio do fabricante;
+- arquitetura final 2-5-4-2-1;
+- 100 amostras válidas na inferência;
+- consistência das médias de eficiência, potência mecânica e torque com o manuscrito.
 
-For details, see:
+## Resultados principais
 
-- [`LICENSE`](LICENSE) — software license.
-- [`DATA_NOTICE.md`](DATA_NOTICE.md) — experimental data, trained artifacts, and third-party materials.
-- [`CITATION.cff`](CITATION.cff) — recommended academic citation.
+A arquitetura final 2-5-4-2-1 apresentou RMSE médio de aproximadamente **5.605 pontos percentuais** para a eficiência na validação cruzada repetida.
+
+No ensaio Sport 3, os valores médios obtidos para o motor instrumentado são aproximadamente:
+
+- eficiência: **82.576%**;
+- potência mecânica: **8.284 kW**;
+- torque: **29.538 N m**.
+
+A interpretação dos resultados deve respeitar o domínio operacional validado.
+
+## Reprodutibilidade automatizada
+
+O workflow `.github/workflows/rebuild-release-artifacts.yml` reexecuta a análise de domínio, a inferência e as Figuras 8–14 e executa o teste de consistência da release.
+
+## Dados e licença
+
+O código-fonte original está sob a **MIT License**.
+
+Os arquivos de dados, materiais de referência e artefatos derivados possuem condições próprias e não são automaticamente cobertos pela MIT. Consulte:
+
+- `DATA_NOTICE.md`;
+- `DATA_DICTIONARY.md`.
+
+## Citação
+
+Os metadados de citação estão em `CITATION.cff`. A release `v1.0.0` será arquivada no Zenodo e receberá um DOI. Após a geração do DOI, o identificador deverá ser incluído neste README e no manuscrito.
+
+## Arquivamento
+
+A versão vinculada ao artigo deve ser citada pelo DOI específico da release Zenodo correspondente, garantindo que código, dados e artefatos permaneçam associados ao estado exato utilizado no estudo.

@@ -27,3 +27,8 @@ A MLP estima a eficiência eletromecânica global controlador–motor. A potênc
 ## Licenciamento e reutilização
 
 A licença MIT do repositório se aplica ao código-fonte original. Os conjuntos de dados e materiais de terceiros possuem condições próprias, descritas em `../DATA_NOTICE.md`.
+
+
+## Nota sobre timestamps dos arquivos de campo
+
+Os campos de data/hora presentes nos arquivos de aquisição refletem o relógio interno/configuração do sistema de registro e não devem ser utilizados isoladamente como referência documental da data da campanha. Para o manuscrito associado, a data oficial dos ensaios é **8 e 9 de maio de 2024**, conforme o relatório experimental. As rotinas de análise utilizam a sequência temporal relativa das amostras e não dependem da data absoluta gravada pelo logger.

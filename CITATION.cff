@@ -1,9 +1,18 @@
 cff-version: 1.2.0
-message: "If you use this software or methodology, please cite this repository and the associated scientific work."
-title: "NESA Voadeiras: MLP-Based Electromechanical Performance Estimation for Electric River Boats"
+message: "If you use this software, data-processing workflow, or methodology, please cite the archived release and the associated scientific article."
+title: "MLP Boat Engine: Electromechanical Estimation for an Amazonian Electric River Boat"
 authors:
   - family-names: "Farias"
     given-names: "Aleqssandro Alexandre de Oliveira"
 type: software
+version: "1.0.0"
+date-released: "2026-12-14"
 repository-code: "https://github.com/Aleqssandro/mlp-boat-engine"
 license: MIT
+keywords:
+  - multilayer perceptron
+  - electric river boat
+  - electric propulsion
+  - electromechanical efficiency
+  - torque estimation
+  - Amazon

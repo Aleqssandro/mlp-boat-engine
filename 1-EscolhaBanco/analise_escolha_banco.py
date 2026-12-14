@@ -40,7 +40,7 @@ mapa_cores = dict(zip(ABAS_ENSAIOS, cores_ensaios))
 # Fonte de Pdc no fabricante:
 # "Power_W" = usa potência fornecida pelo fabricante
 # "VI" = calcula Pdc = Voltage_V * Current_A
-FONTE_PDC_FABRICANTE = "Power_W"
+FONTE_PDC_FABRICANTE = "VI"
 
 FEATURES_SIMILARIDADE = ["Pdc_W", "Speed_rpm"]
 TOLERANCIA_EFICIENCIA = 0.02
@@ -452,7 +452,7 @@ for nome_aba, campo in ensaios.items():
 
     # Gráfico individual principal: Pdc x rpm
     pparam = dict(xlabel="Motor Speed [rpm]", ylabel="DC Input Power [kW]")
-    with plt.style.context(["science", "ieee"]):
+    with plt.style.context(["science", "ieee", "no-latex"]):
         fig, ax = plt.subplots(figsize=(3.5, 2.5))
         ax.scatter(fabricante["Speed_rpm"], fabricante["Pdc_W"] / 1000, s=18, label="Manufacturer")
         ax.scatter(campo["Speed_rpm"], campo["Pdc_W"] / 1000, s=8, alpha=0.65, label=nome_aba)
@@ -497,7 +497,7 @@ resultado_df.to_excel(DIRETORIO_SAIDA / "ranking_similaridade_Pdc_rpm.xlsx", ind
 
 # Pdc x RPM
 pparam = dict(xlabel="Motor Speed [rpm]", ylabel="DC Input Power [kW]")
-with plt.style.context(["science", "ieee"]):
+with plt.style.context(["science", "ieee", "no-latex"]):
     fig, ax = plt.subplots(figsize=(3.5, 2.6))
     ax.scatter(fabricante["Speed_rpm"], fabricante["Pdc_W"] / 1000, s=10, label="Manufacturer")
     for nome_aba in ABAS_ENSAIOS:
@@ -529,7 +529,7 @@ with plt.style.context(["science", "ieee"]):
 nomes_ranking = resultado_df["Ensaio"].tolist()
 dados_boxplot = [distancias_por_ensaio[nome] for nome in nomes_ranking]
 pparam = dict(xlabel="Field Test", ylabel=r"Normalized Distance in [$P_{dc}$, rpm]")
-with plt.style.context(["science", "ieee"]):
+with plt.style.context(["science", "ieee", "no-latex"]):
     fig, ax = plt.subplots(figsize=(7.16, 4.2))
     boxplot_compativel(ax, dados_boxplot, nomes_ranking)
     ax.axhline(limiar_dominio, linestyle="--", linewidth=1.0, label=f"Domain threshold (P{PERCENTIL_DOMINIO})")
@@ -542,7 +542,7 @@ with plt.style.context(["science", "ieee"]):
 # Ranking de similaridade
 ranking_plot = resultado_df.sort_values("Similarity_Score", ascending=False)
 pparam = dict(xlabel="Similarity Score", ylabel="Field Test")
-with plt.style.context(["science", "ieee"]):
+with plt.style.context(["science", "ieee", "no-latex"]):
     fig, ax = plt.subplots(figsize=(3.5, 2.8))
     ax.barh(ranking_plot["Ensaio"], ranking_plot["Similarity_Score"])
     ax.set(**pparam)
@@ -552,7 +552,7 @@ with plt.style.context(["science", "ieee"]):
 # In-domain
 ranking_domain = resultado_df.sort_values("In_domain_percent", ascending=True)
 pparam = dict(xlabel=r"In-domain Points [\%]", ylabel="Field Test")
-with plt.style.context(["science", "ieee"]):
+with plt.style.context(["science", "ieee", "no-latex"]):
     fig, ax = plt.subplots(figsize=(3.5, 2.8))
     ax.barh(ranking_domain["Ensaio"], ranking_domain["In_domain_percent"])
     ax.set_xlim(0, 100)
@@ -563,7 +563,7 @@ with plt.style.context(["science", "ieee"]):
 # Cobertura
 ranking_cobertura = resultado_df.sort_values("Cobertura_fabricante_percent", ascending=True)
 pparam = dict(xlabel=r"Manufacturer Coverage [\%]", ylabel="Field Test")
-with plt.style.context(["science", "ieee"]):
+with plt.style.context(["science", "ieee", "no-latex"]):
     fig, ax = plt.subplots(figsize=(3.5, 2.8))
     ax.barh(ranking_cobertura["Ensaio"], ranking_cobertura["Cobertura_fabricante_percent"])
     ax.set_xlim(0, 100)

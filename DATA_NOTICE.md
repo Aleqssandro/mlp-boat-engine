@@ -1,27 +1,27 @@
 # Data and Third-Party Materials Notice
 
-The MIT License included in this repository applies only to the original source code, scripts, algorithms, and software implementation developed by the author of this repository, unless otherwise stated.
+The MIT License in this repository applies to the original source code, scripts, algorithms, and software implementation developed for this project unless otherwise stated.
 
-## Experimental data
+## Public research data
 
-The experimental datasets contained in this repository are **not covered by the MIT License**.
+Measurement files and processed datasets are included in this public repository to support transparency, verification, and reproducibility of the associated scientific study.
 
-These data were obtained in the context of research activities involving third-party institutions and/or research projects. Ownership, confidentiality, copyright, publication, redistribution, and reuse rights associated with these datasets remain subject to the rights and agreements established by their respective owners or rights holders.
+Their presence in the repository does **not** place them under the MIT software license and does not transfer ownership of third-party or institutional data.
 
-No permission to reproduce, redistribute, publish, sublicense, or commercially exploit the experimental datasets is granted through the MIT License included in this repository.
+### Experimental measurements
 
-Users interested in reusing the experimental data must obtain authorization from the corresponding data owner or rights holder.
+Files such as `DadosEZboalt.xls` and `DadosHioki.xlsx` contain experimental measurements used in the research workflow. They are made available as research data associated with this repository. Users should preserve provenance, cite the archived release when reusing the data, and observe any institutional or project-specific conditions that may apply.
+
+### Manufacturer/reference data
+
+The file `full_complete_dataset_51pts.csv` contains reference information used to reproduce the analyses reported in the associated study. Any third-party rights, technical specifications, trademarks, or source-material rights remain with their respective owners. Inclusion for scientific reproducibility does not imply transfer of those rights.
 
 ## Trained models and derived artifacts
 
-Trained model weights, serialized preprocessing objects, and other artifacts derived from the experimental datasets, including files such as `.keras` and `.pkl`, are not automatically licensed under the MIT License unless explicitly stated otherwise.
-
-The original source code implementing the neural-network architecture, training procedures, model-selection methodology, cross-validation procedures, and inference routines remains licensed under the MIT License.
-
-## Third-party materials
-
-Trademarks, datasets, technical specifications, documentation, equipment information, and other third-party materials referenced or included in this repository remain subject to the rights and licensing terms established by their respective owners.
+Trained model weights, serialized preprocessing objects, generated predictions, tables, and figures are research artifacts associated with the study. They are distributed for reproducibility and verification. The MIT license applies to the original software implementation, not automatically to third-party source material embedded in or underlying an artifact.
 
 ## Citation
 
-The licensing conditions described above do not replace academic citation practices. Researchers using the software, methodology, or associated scientific work are requested to cite the repository and the corresponding scientific publication as specified in `CITATION.cff`.
+Academic reuse of the code, data-processing workflow, datasets, trained model, or derived results should cite the archived release identified by the DOI assigned through Zenodo and, when available, the associated scientific article.
+
+Citation metadata are provided in `CITATION.cff`.

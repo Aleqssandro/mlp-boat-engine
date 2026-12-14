@@ -9,7 +9,7 @@ Campo:
 Pdc = Vdc * Idc
 
 Fabricante:
-Pdc obtida por: Power_W
+Pdc obtida por: VI
 
 Critérios de limpeza:
   - valores não finitos removidos
@@ -20,25 +20,25 @@ Critérios de limpeza:
   - operação regenerativa fora do escopo
   - fabricante: Pout > Pdc incompatível removido
 
-Limiar do domínio: 0.339905
+Limiar do domínio: 0.344195
 
 RANKING
 ----------------------------------------------------------------------
- 1. Sport 3    | Score=0.0084 | Dmean=0.1785 | P95=0.2918 | In-domain=100.00% | Cobertura=16.00% | W=0.9848
- 2. Sport 2    | Score=0.0364 | Dmean=0.1462 | P95=0.3146 | In-domain=100.00% | Cobertura=14.00% | W=0.9992
- 3. Sport 1    | Score=0.0387 | Dmean=0.1420 | P95=0.3624 | In-domain=94.00% | Cobertura=16.00% | W=1.0104
- 4. Normal 3   | Score=0.6639 | Dmean=0.5983 | P95=0.7322 | In-domain=0.00% | Cobertura=0.00% | W=1.1177
- 5. Normal 2   | Score=0.6756 | Dmean=0.6458 | P95=0.7235 | In-domain=0.00% | Cobertura=0.00% | W=1.1283
- 6. Normal 1   | Score=0.7031 | Dmean=0.7037 | P95=0.7307 | In-domain=0.00% | Cobertura=0.00% | W=1.1697
- 7. Eco 1      | Score=0.9841 | Dmean=1.0064 | P95=1.0211 | In-domain=0.00% | Cobertura=0.00% | W=1.6165
- 8. Eco 2      | Score=0.9877 | Dmean=1.0098 | P95=1.0302 | In-domain=0.00% | Cobertura=0.00% | W=1.6179
- 9. Eco 3      | Score=0.9890 | Dmean=0.9803 | P95=1.0145 | In-domain=0.00% | Cobertura=0.00% | W=1.6594
+ 1. Sport 3    | Score=0.0134 | Dmean=0.2304 | P95=0.3519 | In-domain=94.00% | Cobertura=16.00% | W=0.9763
+ 2. Sport 2    | Score=0.0485 | Dmean=0.1736 | P95=0.3638 | In-domain=86.00% | Cobertura=14.00% | W=0.9868
+ 3. Sport 1    | Score=0.0719 | Dmean=0.1761 | P95=0.4152 | In-domain=72.00% | Cobertura=16.00% | W=0.9982
+ 4. Normal 3   | Score=0.6692 | Dmean=0.6332 | P95=0.7676 | In-domain=0.00% | Cobertura=0.00% | W=1.1204
+ 5. Normal 2   | Score=0.6812 | Dmean=0.6807 | P95=0.7594 | In-domain=0.00% | Cobertura=0.00% | W=1.1313
+ 6. Normal 1   | Score=0.7095 | Dmean=0.7399 | P95=0.7668 | In-domain=0.00% | Cobertura=0.00% | W=1.1733
+ 7. Eco 3      | Score=0.9826 | Dmean=0.9825 | P95=1.0205 | In-domain=0.00% | Cobertura=0.00% | W=1.6693
+ 8. Eco 1      | Score=0.9857 | Dmean=1.0192 | P95=1.0447 | In-domain=0.00% | Cobertura=0.00% | W=1.6260
+ 9. Eco 2      | Score=0.9879 | Dmean=1.0196 | P95=1.0508 | In-domain=0.00% | Cobertura=0.00% | W=1.6274
 
 MELHOR ENSAIO
 ======================================================================
 Ensaio: Sport 3
-Similarity Score: 0.008431
-Distância média: 0.178543
-Distância P95: 0.291798
-In-domain: 100.00%
+Similarity Score: 0.013435
+Distância média: 0.230393
+Distância P95: 0.351884
+In-domain: 94.00%
 Cobertura: 16.00%

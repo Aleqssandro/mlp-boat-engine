@@ -1,3 +1,23 @@
+/home/runner/work/mlp-boat-engine/mlp-boat-engine/1-EscolhaBanco/analise_escolha_banco.py:223: Pandas4Warning: The xlrd engine is deprecated and will be removed in a future version. Use the calamine engine instead, by setting engine='calamine'.
+  xls = pd.ExcelFile(ENSAIOS_XLS, engine="xlrd")
+/home/runner/work/mlp-boat-engine/mlp-boat-engine/1-EscolhaBanco/analise_escolha_banco.py:241: Pandas4Warning: The xlrd engine is deprecated and will be removed in a future version. Use the calamine engine instead, by setting engine='calamine'.
+  df = pd.read_excel(ENSAIOS_XLS, sheet_name=nome_aba, engine="xlrd")
+/home/runner/work/mlp-boat-engine/mlp-boat-engine/1-EscolhaBanco/analise_escolha_banco.py:241: Pandas4Warning: The xlrd engine is deprecated and will be removed in a future version. Use the calamine engine instead, by setting engine='calamine'.
+  df = pd.read_excel(ENSAIOS_XLS, sheet_name=nome_aba, engine="xlrd")
+/home/runner/work/mlp-boat-engine/mlp-boat-engine/1-EscolhaBanco/analise_escolha_banco.py:241: Pandas4Warning: The xlrd engine is deprecated and will be removed in a future version. Use the calamine engine instead, by setting engine='calamine'.
+  df = pd.read_excel(ENSAIOS_XLS, sheet_name=nome_aba, engine="xlrd")
+/home/runner/work/mlp-boat-engine/mlp-boat-engine/1-EscolhaBanco/analise_escolha_banco.py:241: Pandas4Warning: The xlrd engine is deprecated and will be removed in a future version. Use the calamine engine instead, by setting engine='calamine'.
+  df = pd.read_excel(ENSAIOS_XLS, sheet_name=nome_aba, engine="xlrd")
+/home/runner/work/mlp-boat-engine/mlp-boat-engine/1-EscolhaBanco/analise_escolha_banco.py:241: Pandas4Warning: The xlrd engine is deprecated and will be removed in a future version. Use the calamine engine instead, by setting engine='calamine'.
+  df = pd.read_excel(ENSAIOS_XLS, sheet_name=nome_aba, engine="xlrd")
+/home/runner/work/mlp-boat-engine/mlp-boat-engine/1-EscolhaBanco/analise_escolha_banco.py:241: Pandas4Warning: The xlrd engine is deprecated and will be removed in a future version. Use the calamine engine instead, by setting engine='calamine'.
+  df = pd.read_excel(ENSAIOS_XLS, sheet_name=nome_aba, engine="xlrd")
+/home/runner/work/mlp-boat-engine/mlp-boat-engine/1-EscolhaBanco/analise_escolha_banco.py:241: Pandas4Warning: The xlrd engine is deprecated and will be removed in a future version. Use the calamine engine instead, by setting engine='calamine'.
+  df = pd.read_excel(ENSAIOS_XLS, sheet_name=nome_aba, engine="xlrd")
+/home/runner/work/mlp-boat-engine/mlp-boat-engine/1-EscolhaBanco/analise_escolha_banco.py:241: Pandas4Warning: The xlrd engine is deprecated and will be removed in a future version. Use the calamine engine instead, by setting engine='calamine'.
+  df = pd.read_excel(ENSAIOS_XLS, sheet_name=nome_aba, engine="xlrd")
+/home/runner/work/mlp-boat-engine/mlp-boat-engine/1-EscolhaBanco/analise_escolha_banco.py:241: Pandas4Warning: The xlrd engine is deprecated and will be removed in a future version. Use the calamine engine instead, by setting engine='calamine'.
+  df = pd.read_excel(ENSAIOS_XLS, sheet_name=nome_aba, engine="xlrd")
 
 ================================================================================
 LEITURA E LIMPEZA DO DATASET DO FABRICANTE
@@ -26,10 +46,10 @@ Pontos válidos: 50
 Pontos descartados: 1
 
 Fonte da Pdc no fabricante:
-  Power_W
+  VI
 
 Faixa da referência limpa:
-Pdc: 958.80 a 11210.00 W
+Pdc: 1120.65 a 11375.91 W
 rpm: 112.90 a 4201.20 rpm
 
 ================================================================================
@@ -74,7 +94,7 @@ Variáveis efetivamente utilizadas:
   - Speed_rpm
 
 Parâmetros calculados no fabricante:
-Pdc_W       : média = 7108.456000 | desvio = 3474.868246
+Pdc_W       : média = 7258.785672 | desvio = 3511.820624
 Speed_rpm   : média = 3381.176000 | desvio = 1000.516741
 
 ================================================================================
@@ -82,7 +102,7 @@ LIMIAR DO DOMÍNIO
 ================================================================================
 Espaço operacional: [Pdc_W, Speed_rpm]
 Percentil: P95
-Limiar normalizado: 0.339905
+Limiar normalizado: 0.344195
 
 --------------------------------------------------------------------------------
 Analisando: Eco 1
@@ -124,31 +144,31 @@ Analisando: Sport 3
 RANKING FINAL - SIMILARIDADE [Pdc_W, SPEED_RPM]
 ====================================================================================================
  Ranking   Ensaio  N_pontos  Similarity_Score  Dist_media  Dist_P95  In_domain_percent  Cobertura_fabricante_percent  Wasserstein_media
-       1  Sport 3       100            0.0084      0.1785    0.2918           100.0000                       16.0000             0.9848
-       2  Sport 2       100            0.0364      0.1462    0.3146           100.0000                       14.0000             0.9992
-       3  Sport 1       100            0.0387      0.1420    0.3624            94.0000                       16.0000             1.0104
-       4 Normal 3       100            0.6639      0.5983    0.7322             0.0000                        0.0000             1.1177
-       5 Normal 2       100            0.6756      0.6458    0.7235             0.0000                        0.0000             1.1283
-       6 Normal 1       100            0.7031      0.7037    0.7307             0.0000                        0.0000             1.1697
-       7    Eco 1       100            0.9841      1.0064    1.0211             0.0000                        0.0000             1.6165
-       8    Eco 2       100            0.9877      1.0098    1.0302             0.0000                        0.0000             1.6179
-       9    Eco 3       100            0.9890      0.9803    1.0145             0.0000                        0.0000             1.6594
+       1  Sport 3       100            0.0134      0.2304    0.3519            94.0000                       16.0000             0.9763
+       2  Sport 2       100            0.0485      0.1736    0.3638            86.0000                       14.0000             0.9868
+       3  Sport 1       100            0.0719      0.1761    0.4152            72.0000                       16.0000             0.9982
+       4 Normal 3       100            0.6692      0.6332    0.7676             0.0000                        0.0000             1.1204
+       5 Normal 2       100            0.6812      0.6807    0.7594             0.0000                        0.0000             1.1313
+       6 Normal 1       100            0.7095      0.7399    0.7668             0.0000                        0.0000             1.1733
+       7    Eco 3       100            0.9826      0.9825    1.0205             0.0000                        0.0000             1.6693
+       8    Eco 1       100            0.9857      1.0192    1.0447             0.0000                        0.0000             1.6260
+       9    Eco 2       100            0.9879      1.0196    1.0508             0.0000                        0.0000             1.6274
 
 ====================================================================================================
 MELHOR ENSAIO: Sport 3
-Similarity Score: 0.008431
-Distância média: 0.178543
-Distância P95: 0.291798
-In-domain: 100.00%
+Similarity Score: 0.013435
+Distância média: 0.230393
+Distância P95: 0.351884
+In-domain: 94.00%
 Cobertura: 16.00%
 ====================================================================================================
 
 COMPARAÇÃO POR MODO
 ====================================================================================================
   Modo  N_pontos  Dist_media  Dist_mediana  Dist_P95  Dist_max  In_domain_percent  Cobertura_fabricante_percent  Wasserstein_Pdc  Wasserstein_rpm  Wasserstein_media
-   Eco       300      0.9988        1.0042    1.0268    1.0310             0.0000                        0.0000           1.3409           1.9061             1.6235
-Normal       300      0.6493        0.6738    0.7319    0.9026             0.0000                        0.0000           0.8388           1.4068             1.1228
- Sport       300      0.1556        0.1477    0.3260    0.3733            98.0000                       16.0000           0.9128           1.0665             0.9896
+   Eco       300      1.0071        1.0069    1.0461    1.0554             0.0000                        0.0000           1.3611           1.9061             1.6336
+Normal       300      0.6846        0.7106    0.7674    0.9048             0.0000                        0.0000           0.8455           1.4068             1.1262
+ Sport       300      0.1933        0.1884    0.3779    0.4287            84.0000                       16.0000           0.8893           1.0665             0.9779
 
 ====================================================================================================
 Resumo da limpeza:
@@ -164,4 +184,4 @@ Normal 3         100       100             0                 0.0
  Sport 3         100       100             0                 0.0
 
 Resultados salvos em:
-/mnt/e/Equipe-Motores/nesa-voadeiras/1-EscolhaBanco/escolhaBanco_Pdc_rpm
+/home/runner/work/mlp-boat-engine/mlp-boat-engine/1-EscolhaBanco/escolhaBanco_Pdc_rpm

@@ -36,6 +36,10 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Record resolved Python environment
+        run: |
+          python -m pip freeze > environment-ci.txt
+
       - name: Rebuild operating-domain analysis
         run: |
           python 1-EscolhaBanco/analise_escolha_banco.py 2>&1 | tee 1-EscolhaBanco/execucao.log

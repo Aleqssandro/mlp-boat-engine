@@ -3,131 +3,33 @@ import joblib
 import tensorflow as tf
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parent.parent
+MODEL_PATH = ROOT / "0-Dados" / "modelo_final_cv.keras"
+SCALER_PATH = ROOT / "0-Dados" / "scaler_X_final.pkl"
 
-# ============================================================
-# CAMINHOS
-# ============================================================
+for path in (MODEL_PATH, SCALER_PATH):
+    if not path.exists():
+        raise FileNotFoundError(f"Arquivo não encontrado: {path}")
 
-PROJECT_PATH = Path(__file__).parent.resolve()
-MODEL_PATH = PROJECT_PATH / "model" / "modelo_final_cv.keras"
-SCALER_PATH = PROJECT_PATH / "model" / "scaler_X_final.pkl"
-# RESULT_PATH = PROJECT_PATH / "results"
+model = tf.keras.models.load_model(MODEL_PATH)
+scaler = joblib.load(SCALER_PATH)
 
-# RESULT_PATH.mkdir(parents=True, exist_ok=True)
-
-
-# ============================================================
-# CARREGAMENTO
-# ============================================================
-
-modelo = tf.keras.models.load_model(
-    MODEL_PATH
-)
-
-scaler = joblib.load(
-    SCALER_PATH
-)
-
-
-# ============================================================
-# EXEMPLO DE DADO MEDIDO
-# ============================================================
-
-Vdc = float(input("Insira a tensão DC [V] e pressione enter: ")) # 48.0       # V
-Idc = float(input("Insira a corrente DC [A] e pressione enter: ")) # 120.0      # A
-rpm = float(input("Insira a velocidade de rotação [rpm] e pressione enter: ")) # 3200.0     # rpm
-
-
-# ============================================================
-# CALCULO DE Pdc
-# ============================================================
+Vdc = float(input("Insira a tensão DC [V]: "))
+Idc = float(input("Insira a corrente DC [A]: "))
+rpm = float(input("Insira a velocidade de rotação [rpm]: "))
 
 Pdc = Vdc * Idc
+if Pdc <= 0 or rpm <= 0:
+    raise ValueError("Pdc e rotação devem ser positivas para operação motora.")
 
+X = np.array([[Pdc, rpm]], dtype=np.float32)
+eta = float(model(scaler.transform(X), training=False).numpy()[0, 0])
+eta = float(np.clip(eta, 0.0, 1.0))
 
-# ============================================================
-# ENTRADA DA RNA
-#
-# Ordem obrigatoria:
-# [Pdc_W, Speed_rpm]
-# ============================================================
+Pmech = Pdc * eta
+torque = 30.0 * Pmech / (np.pi * rpm)
 
-X = np.array(
-    [[Pdc, rpm]],
-    dtype=np.float32
-)
-
-
-# ============================================================
-# NORMALIZACAO
-# ============================================================
-
-X_scaled = scaler.transform(X)
-
-
-# ============================================================
-# INFERENCIA
-# ============================================================
-
-eta_pred = modelo(
-    X_scaled,
-    training=False
-).numpy()[0, 0]
-
-
-# seguranca numerica
-eta_pred = np.clip(
-    eta_pred,
-    0.0,
-    1.0
-)
-
-
-# ============================================================
-# GRANDEZAS FINAIS
-# ============================================================
-
-eficiencia_percent = (
-    eta_pred * 100.0
-)
-
-Pout_pred = (
-    Pdc * eta_pred
-)
-
-Torque_mec = (
-    (30 * Pout_pred)/(np.pi*rpm)
-)
-
-
-# ============================================================
-# RESULTADO
-# ============================================================
-
-print("=" * 60)
-print("INFERENCIA DA RNA")
-print("=" * 60)
-
-print(f"Vdc                  : {Vdc:.2f} V")
-print(f"Idc                  : {Idc:.2f} A")
-print(f"Velocidade           : {rpm:.2f} rpm")
-print(f"Pdc                  : {Pdc:.2f} W")
-
-print("-" * 60)
-
-print(
-    f"Eficiencia estimada  : "
-    f"{eficiencia_percent:.2f} %"
-)
-
-print(
-    f"Pout estimada        : "
-    f"{Pout_pred:.2f} W"
-)
-
-print(
-    f"Torque estimado      : "
-    f"{Torque_mec:.2f} N/m"
-)
-
-print("=" * 60)
+print(f"Pdc = {Pdc:.3f} W")
+print(f"Eficiência estimada = {100*eta:.3f} %")
+print(f"Potência mecânica estimada = {Pmech:.3f} W")
+print(f"Torque estimado = {torque:.3f} N m")
